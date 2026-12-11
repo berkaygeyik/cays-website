@@ -31,9 +31,12 @@ const coldDrinksImage = '/images/menu/cold-drinks-iced-tea-lemon-mint.jpg'
 const coldDrinksImage2 = '/images/menu/cold-drinks-iced-coffee.jpg'
 const coldDrinksImage3 = '/images/menu/cold-drinks-orange-juice.jpg'
 
-const alcoholImage = '/images/menu/alcohol-cocktail-1.webp'
-const alcoholImage2 = '/images/menu/alcohol-beer-glass-indoor.jpg'
-const alcoholImage3 = '/images/menu/alcohol-red-wine-pour.jpg'
+const spritzImage = '/images/menu/alcohol-cocktail-1.webp'
+const alcoholImage = '/images/menu/alcohol-beer-glass-indoor.jpg'
+const alcoholImage2 = '/images/menu/alcohol-red-wine-pour.jpg'
+
+const homemadeImage = '/images/gallery/gallery-28.webp'
+const iceCreamImage = '/images/menu/ice-cream.webp'
 
 export const menuData: MenuSection[] = [
   {
@@ -52,7 +55,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Sweet Breakfast',
-          de: 'Süss',
+          de: 'Süß',
         },
         price: 7.8,
         description: {
@@ -391,6 +394,43 @@ export const menuData: MenuSection[] = [
   },
   {
     category: {
+      en: 'Homemade',
+      de: 'Hausgemacht',
+    },
+    slug: 'homemade',
+    description: {
+      en: 'Freshly prepared specialties from our kitchen, like börek and manti.',
+      de: 'Frisch zubereitete Spezialitäten aus unserer Küche, wie Börek und Manti.',
+    },
+    image: homemadeImage,
+    images: [homemadeImage],
+    items: [
+      {
+        name: {
+          en: 'Börek Cay Menu',
+          de: 'Börek Cay Menü',
+        },
+        price: 6.9,
+        description: {
+          en: '1 piece of homemade börek with cucumber, tomato and olives, plus 1 Turkish çay.',
+          de: '1 Stück hausgemachter Börek mit Gurke, Tomate und Oliven, dazu 1 türkischer Çay.',
+        },
+      },
+      {
+        name: {
+          en: 'Homemade Manti',
+          de: 'Hausgemachte Manti',
+        },
+        price: 12.9,
+        description: {
+          en: 'Small dumplings filled with minced meat, served with garlic yogurt and paprika butter.',
+          de: 'Kleine Teigtaschen mit Hackfleisch, Knoblauchjoghurt und Paprikabutter.',
+        },
+      },
+    ],
+  },
+  {
+    category: {
       en: 'Waffles',
       de: 'Waffeln',
     },
@@ -483,6 +523,98 @@ export const menuData: MenuSection[] = [
   },
   {
     category: {
+      en: 'Ice Cream',
+      de: 'Eis',
+    },
+    slug: 'ice-cream',
+    description: {
+      en: 'Homemade ice cream, sundaes and our açaí bowl.',
+      de: 'Hausgemachtes Eis, Eisbecher und unsere Açaí Bowl.',
+    },
+    image: iceCreamImage,
+    images: [iceCreamImage],
+    items: [
+      {
+        name: {
+          en: 'Scoop of Ice Cream',
+          de: 'Eiskugel',
+        },
+        price: 1.9,
+        description: {
+          en: 'Homemade ice cream, flavors of the day. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Hausgemachtes Eis, Sorten nach Tagesangebot. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+      {
+        name: {
+          en: 'Spaghetti Ice Cream',
+          de: 'Spaghettieis',
+        },
+        price: 8.5,
+        description: {
+          en: 'Classic spaghetti ice cream. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Klassisches Spaghettieis. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+      {
+        name: {
+          en: 'Strawberry Sundae',
+          de: 'Erdbeerbecher',
+        },
+        price: 9.8,
+        description: {
+          en: 'Vanilla ice cream, fresh strawberries, strawberry sauce and cream. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Vanilleeis, frische Erdbeeren, Erdbeersoße und Sahne. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+      {
+        name: {
+          en: 'Banana Split',
+          de: 'Bananensplit',
+        },
+        price: 9.8,
+        description: {
+          en: 'Banana, vanilla and chocolate ice cream, chocolate sauce and cream. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Banane, Vanille- und Schokoladeneis, Schokosoße und Sahne. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+      {
+        name: {
+          en: 'Fruit Sundae',
+          de: 'Früchte Becher',
+        },
+        price: 9.8,
+        description: {
+          en: 'Ice cream sundae with fruit. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Eisbecher mit Früchten. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+      {
+        name: {
+          en: 'Mickey Mouse Sundae',
+          de: 'Mickey-Maus-Becher',
+        },
+        price: 6.5,
+        description: {
+          en: 'For our little guests. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Für unsere kleinen Gäste. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+      {
+        name: {
+          en: 'Açaí Bowl',
+          de: 'Açaí Bowl',
+        },
+        price: 8.9,
+        description: {
+          en: 'With açaí ice cream, fresh fruit and granola. Add cream +€0.80 or a waffle +€0.50.',
+          de: 'Mit Açaí-Eis, frischen Früchten und Granola. Sahne +0,80 € oder Waffel +0,50 € möglich.',
+        },
+      },
+    ],
+  },
+  {
+    category: {
       en: 'Cakes',
       de: 'Kuchen',
     },
@@ -525,6 +657,17 @@ export const menuData: MenuSection[] = [
         description: {
           en: 'Fresh croissant.',
           de: 'Frisches Croissant.',
+        },
+      },
+      {
+        name: {
+          en: 'Cheesecake',
+          de: 'Käse Kuchen',
+        },
+        price: 3.5,
+        description: {
+          en: 'Homemade cake, varieties change with the season.',
+          de: 'Hausgemachter Kuchen, wechselnde Sorten je nach Saison.',
         },
       },
     ],
@@ -690,7 +833,7 @@ export const menuData: MenuSection[] = [
           en: 'Small Turkish Black Tea',
           de: 'Türkischer Schwarztee klein',
         },
-        price: 2.7,
+        price: 2,
         description: {
           en: 'Small glass of Turkish black tea.',
           de: 'Kleines Glas türkischer Schwarztee.',
@@ -701,7 +844,7 @@ export const menuData: MenuSection[] = [
           en: 'Large Turkish Black Tea',
           de: 'Türkischer Schwarztee groß',
         },
-        price: 3.3,
+        price: 2.6,
         description: {
           en: 'Large glass of Turkish black tea.',
           de: 'Großes Glas türkischer Schwarztee.',
@@ -716,6 +859,28 @@ export const menuData: MenuSection[] = [
         description: {
           en: 'Turkish instant tea.',
           de: 'Türkischer Instant-Tee.',
+        },
+      },
+      {
+        name: {
+          en: 'Irish Coffee',
+          de: 'Irish Coffee',
+        },
+        price: 6.9,
+        description: {
+          en: 'With real whiskey, strong coffee and cream.',
+          de: 'Mit echtem Whiskey, starkem Kaffee und Sahne.',
+        },
+      },
+      {
+        name: {
+          en: 'Mulled Wine',
+          de: 'Glühwein',
+        },
+        price: 4.5,
+        description: {
+          en: 'Warm spiced mulled wine.',
+          de: 'Heißer, gewürzter Glühwein.',
         },
       },
     ],
@@ -832,6 +997,39 @@ export const menuData: MenuSection[] = [
           de: '0,25 l. Wechselnde Sorten.',
         },
       },
+      {
+        name: {
+          en: 'Iced Matcha',
+          de: 'Iced Matcha',
+        },
+        price: 5.9,
+        description: {
+          en: 'Classic iced matcha.',
+          de: 'Klassischer Iced Matcha.',
+        },
+      },
+      {
+        name: {
+          en: 'Strawberry Matcha',
+          de: 'Strawberry Matcha',
+        },
+        price: 6.9,
+        description: {
+          en: 'Iced matcha with strawberry.',
+          de: 'Iced Matcha mit Erdbeere.',
+        },
+      },
+      {
+        name: {
+          en: 'Mango Matcha',
+          de: 'Mango Matcha',
+        },
+        price: 6.9,
+        description: {
+          en: 'Iced matcha with mango.',
+          de: 'Iced Matcha mit Mango.',
+        },
+      },
     ],
   },
   {
@@ -845,7 +1043,7 @@ export const menuData: MenuSection[] = [
       de: 'Bier, Sekt, Weinschorlen und ausgewählte Weine.',
     },
     image: alcoholImage,
-    images: [alcoholImage, alcoholImage2, alcoholImage3],
+    images: [alcoholImage, alcoholImage2],
     items: [
       {
         name: {
@@ -896,7 +1094,7 @@ export const menuData: MenuSection[] = [
           en: 'Cola Wheat Beer',
           de: 'Cola Weizen',
         },
-        price: 4.3,
+        price: 4.5,
         description: {
           en: '0.5 l cola wheat beer.',
           de: '0,5 l Cola Weizen.',
@@ -918,7 +1116,7 @@ export const menuData: MenuSection[] = [
           en: 'Prosecco',
           de: 'Prosecco',
         },
-        price: 5.9,
+        price: 6.9,
         description: {
           en: '0.20 l glass.',
           de: '0,20 l Glas.',
@@ -938,7 +1136,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'White Wine Spritzer Sweet / Sour',
-          de: 'Weißwein Schorle süss / sauer',
+          de: 'Weißwein Schorle süß / sauer',
         },
         price: 3.8,
         description: {
@@ -949,7 +1147,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Red Wine Spritzer Sweet / Sour',
-          de: 'Rotwein Schorle süss / sauer',
+          de: 'Rotwein Schorle süß / sauer',
         },
         price: 3.8,
         description: {
@@ -960,7 +1158,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Weißherbst Spritzer Sweet / Sour',
-          de: 'Weißherbst Schorle süss / sauer',
+          de: 'Weißherbst Schorle süß / sauer',
         },
         price: 3.8,
         description: {
@@ -970,8 +1168,8 @@ export const menuData: MenuSection[] = [
       },
       {
         name: {
-          en: 'White Wine “echt süss”',
-          de: 'Weißwein „echt süss“',
+          en: 'White Wine “echt süß”',
+          de: 'Weißwein „echt süß“',
         },
         price: 5.5,
         description: {
@@ -992,8 +1190,8 @@ export const menuData: MenuSection[] = [
       },
       {
         name: {
-          en: 'Red Wine “echt süss”',
-          de: 'Rotwein „echt süss“',
+          en: 'Red Wine “echt süß”',
+          de: 'Rotwein „echt süß“',
         },
         price: 5.5,
         description: {
@@ -1003,8 +1201,8 @@ export const menuData: MenuSection[] = [
       },
       {
         name: {
-          en: 'Rosé Wine “echt süss”',
-          de: 'Rosé Wein „echt süss“',
+          en: 'Rosé Wine “echt süß”',
+          de: 'Rosé Wein „echt süß“',
         },
         price: 5.5,
         description: {
@@ -1021,6 +1219,87 @@ export const menuData: MenuSection[] = [
         description: {
           en: '0.25 l glass.',
           de: '0,25 l Glas.',
+        },
+      },
+    ],
+  },
+  {
+    category: {
+      en: 'Spritz',
+      de: 'Spritz',
+    },
+    slug: 'spritz',
+    description: {
+      en: 'Refreshing spritz classics and aperitifs.',
+      de: 'Erfrischende Spritz-Klassiker und Aperitifs.',
+    },
+    image: spritzImage,
+    images: [spritzImage],
+    items: [
+      {
+        name: {
+          en: 'Aperol Spritz',
+          de: 'Aperol Spritz',
+        },
+        price: 7.9,
+        description: {
+          en: 'Aperol, prosecco, soda water and orange slice.',
+          de: 'Aperol, Prosecco, Sodawasser, Orangenschnitz.',
+        },
+      },
+      {
+        name: {
+          en: 'Campari Spritz',
+          de: 'Campari Spritz',
+        },
+        price: 7.9,
+        description: {
+          en: 'Campari, prosecco, soda water and orange slice.',
+          de: 'Campari, Prosecco, Sodawasser, Orangenschnitz.',
+        },
+      },
+      {
+        name: {
+          en: 'Sarti Spritz',
+          de: 'Sarti Spritz',
+        },
+        price: 7.9,
+        description: {
+          en: 'Sarti Rosa with blood orange, prosecco, soda water and lime slice.',
+          de: 'Sarti Rosa mit Blutorange, Prosecco, Sodawasser, Limettenscheibe.',
+        },
+      },
+      {
+        name: {
+          en: 'Sarti Lemon Spritz',
+          de: 'Sarti Lemon Spritz',
+        },
+        price: 7.9,
+        description: {
+          en: 'Sarti Rosa, bitter lemon and grapefruit slice.',
+          de: 'Sarti Rosa, Bitter Lemon, Grapefruitschnitz.',
+        },
+      },
+      {
+        name: {
+          en: 'Hugo',
+          de: 'Hugo',
+        },
+        price: 7.9,
+        description: {
+          en: 'Refreshing aperitif classic.',
+          de: 'Erfrischender Aperitif-Klassiker.',
+        },
+      },
+      {
+        name: {
+          en: 'Lillet',
+          de: 'Lillet',
+        },
+        price: 7.9,
+        description: {
+          en: 'Classic aperitif.',
+          de: 'Klassischer Aperitif.',
         },
       },
     ],
