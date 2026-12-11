@@ -109,6 +109,12 @@ otherwise a direct visit or a page refresh returns 404.
 Large images should be committed as WebP and kept out of `public/` unless the
 site actually references them, since everything in `public/` ships to production.
 
+## "New at Cays" poster strip
+
+The home page shows a swipeable strip of announcement posters (`src/components/NewsStripSection.tsx`).
+To add, change or remove a poster, edit `src/data/news.ts` and put the image (WebP, ~1024 px wide) into `public/images/news/`.
+The poster stays as designed; only the title and caption below it follow the selected language (EN/DE).
+
 ## i18n
 
 Language is stored in `src/i18n/translations.ts` (one object per language) and

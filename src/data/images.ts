@@ -69,5 +69,6 @@ export const siteImages = {
     '/images/gallery/gallery-25.jpg',
     '/images/gallery/gallery-26.jpg',
     '/images/gallery/gallery-27.jpg',
+    '/images/gallery/gallery-28.webp',
   ],
 } as const

@@ -189,6 +189,18 @@ function GalleryPage() {
       imageIndex: 25,
       objectPosition: 'object-[center_60%]',
     },
+    {
+      title: {
+        en: 'Homemade manti',
+        de: 'Hausgemachte Manti',
+      },
+      pin: {
+        en: 'Breakfast',
+        de: 'Frühstück',
+      },
+      imageIndex: 26,
+      objectPosition: 'object-[center_65%]',
+    },
   ]
 
   const getSpanClass = (span: GalleryItem['span']) => {

@@ -21,7 +21,7 @@ function PrivacyPage() {
               </p>
             </div>
 
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--color-text)] md:text-4xl">
+            <h1 className="mt-4 break-words text-[1.65rem] font-semibold tracking-tight text-[var(--color-text)] min-[380px]:text-3xl md:text-4xl">
               {t.privacyPage.title}
             </h1>
 

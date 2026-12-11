@@ -1,6 +1,7 @@
 import Hero from '../components/Hero'
 import MenuPreviewSection from '../components/MenuPreviewSection'
 import EventsPreviewSection from '../components/EventsPreviewSection'
+import NewsStripSection from '../components/NewsStripSection'
 import ExperienceSection from '../components/ExperienceSection'
 import QuickInfoSection from '../components/QuickInfoSection'
 import ReservationsSection from '../components/ReservationsSection'
@@ -17,6 +18,8 @@ function HomePage() {
       <Hero scrollTargetId="category-preview" />
 
       <MenuPreviewSection />
+
+      <NewsStripSection />
 
       <ExperienceSection />
 

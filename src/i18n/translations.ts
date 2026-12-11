@@ -29,6 +29,17 @@ export const translations = {
       scrollLabel: 'Scroll to next section',
     },
 
+    newsStrip: {
+      eyebrow: "What's New",
+      title: 'New at Cays',
+      description:
+        'Fresh arrivals and seasonal favourites — see what is new at Cays.',
+      regionLabel: 'New at Cays – swipe to see more',
+      previous: 'Previous',
+      next: 'Next',
+      openPoster: 'Open poster',
+    },
+
     menuPreview: {
       eyebrow: 'Menu Preview',
       title: 'Breakfast, sweets and drinks for slow moments',
@@ -617,6 +628,17 @@ export const translations = {
       discoverMore: 'Mehr entdecken',
       logoAlt: 'Cays',
       scrollLabel: 'Zum nächsten Abschnitt scrollen',
+    },
+
+    newsStrip: {
+      eyebrow: 'Aktuelles',
+      title: 'Neu bei uns',
+      description:
+        'Neuheiten und saisonale Lieblinge – schau, was es Neues bei Cays gibt.',
+      regionLabel: 'Neu bei uns – wischen für mehr',
+      previous: 'Zurück',
+      next: 'Weiter',
+      openPoster: 'Poster öffnen',
     },
 
     menuPreview: {
