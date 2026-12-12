@@ -40,7 +40,7 @@ function GalleryPage() {
         en: 'Interior',
         de: 'Interieur',
       },
-      imageIndex: 7,
+      imageIndex: 3,
       span: 'wide',
       objectPosition: 'object-[center_48%]',
     },
@@ -53,7 +53,7 @@ function GalleryPage() {
         en: 'Ice Cream',
         de: 'Eiscreme',
       },
-      imageIndex: 1,
+      imageIndex: 0,
       objectPosition: 'object-[center_45%]',
     },
     {
@@ -65,7 +65,7 @@ function GalleryPage() {
         en: 'Cold Drink',
         de: 'Kaltgetränk',
       },
-      imageIndex: 6,
+      imageIndex: 2,
       objectPosition: 'object-[center_48%]',
     },
     {
@@ -77,7 +77,7 @@ function GalleryPage() {
         en: 'Interior',
         de: 'Interieur',
       },
-      imageIndex: 10,
+      imageIndex: 5,
       objectPosition: 'object-[center_50%]',
     },
     {
@@ -89,7 +89,7 @@ function GalleryPage() {
         en: 'Waffle',
         de: 'Waffel',
       },
-      imageIndex: 4,
+      imageIndex: 1,
       objectPosition: 'object-center',
     },
     {
@@ -101,7 +101,7 @@ function GalleryPage() {
         en: 'Cake',
         de: 'Kuchen',
       },
-      imageIndex: 8,
+      imageIndex: 4,
       span: 'wide',
       objectPosition: 'object-[center_48%]',
     },
@@ -114,7 +114,7 @@ function GalleryPage() {
         en: 'Waffle',
         de: 'Waffel',
       },
-      imageIndex: 11,
+      imageIndex: 6,
       objectPosition: 'object-center',
     },
     {
@@ -126,7 +126,7 @@ function GalleryPage() {
         en: 'Ice Cream',
         de: 'Eiscreme',
       },
-      imageIndex: 12,
+      imageIndex: 7,
       objectPosition: 'object-[center_46%]',
     },
     {
@@ -138,7 +138,7 @@ function GalleryPage() {
         en: 'Cold Drink',
         de: 'Kaltgetränk',
       },
-      imageIndex: 17,
+      imageIndex: 8,
       objectPosition: 'object-[center_48%]',
     },
     {
@@ -150,7 +150,7 @@ function GalleryPage() {
         en: 'Cake',
         de: 'Kuchen',
       },
-      imageIndex: 20,
+      imageIndex: 9,
       objectPosition: 'object-[center_48%]',
     },
     {
@@ -162,7 +162,7 @@ function GalleryPage() {
         en: 'Ice Cream',
         de: 'Eiscreme',
       },
-      imageIndex: 23,
+      imageIndex: 10,
       objectPosition: 'object-[center_55%]',
     },
     {
@@ -174,7 +174,7 @@ function GalleryPage() {
         en: 'Ice Cream',
         de: 'Eiscreme',
       },
-      imageIndex: 24,
+      imageIndex: 11,
       objectPosition: 'object-[center_60%]',
     },
     {
@@ -186,7 +186,7 @@ function GalleryPage() {
         en: 'Breakfast',
         de: 'Frühstück',
       },
-      imageIndex: 25,
+      imageIndex: 12,
       objectPosition: 'object-[center_60%]',
     },
     {
@@ -198,7 +198,7 @@ function GalleryPage() {
         en: 'Breakfast',
         de: 'Frühstück',
       },
-      imageIndex: 26,
+      imageIndex: 13,
       objectPosition: 'object-[center_65%]',
     },
   ]
