@@ -21,8 +21,8 @@ export const newsItems: NewsItem[] = [
     height: 1536,
     title: { en: 'Salep', de: 'Salep' },
     caption: {
-      en: 'The traditional winter drink — creamy and gently warming.',
-      de: 'Das traditionelle Wintergetränk – cremig und wohlig warm.',
+      en: 'The traditional winter drink, creamy and gently warming.',
+      de: 'Das traditionelle Wintergetränk, cremig und wohlig warm.',
     },
   },
   {
@@ -44,7 +44,7 @@ export const newsItems: NewsItem[] = [
     title: { en: 'Homemade Manti', de: 'Hausgemachte Manti' },
     caption: {
       en: 'Freshly prepared with love, following a traditional recipe.',
-      de: 'Frisch und mit Liebe zubereitet – nach traditioneller Rezeptur.',
+      de: 'Frisch und mit Liebe zubereitet, nach traditioneller Rezeptur.',
     },
   },
   {
@@ -54,8 +54,8 @@ export const newsItems: NewsItem[] = [
     height: 1536,
     title: { en: 'Acai Bowl', de: 'Acai Bowl' },
     caption: {
-      en: 'Acai bowl with acai ice cream — fruity, creamy, natural.',
-      de: 'Acai Bowl mit Acai Eis – fruchtig, cremig, natürlich.',
+      en: 'Acai bowl with acai ice cream: fruity, creamy, natural.',
+      de: 'Acai Bowl mit Acai Eis: fruchtig, cremig, natürlich.',
     },
   },
   {

@@ -11,7 +11,7 @@ import { useTranslation } from '../i18n/useTranslation'
 function HomePage() {
   const { t } = useTranslation()
 
-  usePageMeta(`Cays – ${t.hero.eyebrow}`, t.hero.description)
+  usePageMeta(`Cays | ${t.hero.eyebrow}`, t.hero.description)
 
   return (
     <div className="bg-[#f7f3ee] text-neutral-900">

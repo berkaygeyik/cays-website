@@ -12,7 +12,7 @@ export const translations = {
     common: {
       formStatus: {
         sending: 'Sending...',
-        success: "Thanks! Your message has been sent — we'll be in touch soon.",
+        success: "Thanks! Your message has been sent. We'll be in touch soon.",
         error:
           'Something went wrong. Please try again, or reach us by phone.',
       },
@@ -33,8 +33,8 @@ export const translations = {
       eyebrow: "What's New",
       title: 'New at Cays',
       description:
-        'Fresh arrivals and seasonal favourites — see what is new at Cays.',
-      regionLabel: 'New at Cays – swipe to see more',
+        'Fresh arrivals and seasonal favourites. See what is new at Cays.',
+      regionLabel: 'New at Cays, swipe to see more',
       previous: 'Previous',
       next: 'Next',
       openPoster: 'Open poster',
@@ -441,7 +441,7 @@ export const translations = {
       eyebrow: 'Visit',
       title: 'Plan your visit',
       description:
-        'Opening hours, location, reservations and contact details — all in one place.',
+        'Opening hours, location, reservations and contact details, all in one place.',
 
       openingHours: {
         title: 'Opening Hours',
@@ -508,7 +508,7 @@ export const translations = {
 
     footer: {
       description:
-        'Breakfast, ice cream and coffee in the heart of Brombach — made for slow mornings, sweet breaks and relaxed daytime moments.',
+        'Breakfast, ice cream and coffee in the heart of Brombach, made for slow mornings, sweet breaks and relaxed daytime moments.',
       addressTitle: 'Address',
       address: {
         street: 'Schopfheimer Str. 1',
@@ -613,7 +613,7 @@ export const translations = {
       formStatus: {
         sending: 'Wird gesendet...',
         success:
-          'Danke! Ihre Nachricht wurde gesendet — wir melden uns in Kürze.',
+          'Danke! Ihre Nachricht wurde gesendet. Wir melden uns in Kürze.',
         error:
           'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder erreichen Sie uns telefonisch.',
       },
@@ -634,8 +634,8 @@ export const translations = {
       eyebrow: 'Aktuelles',
       title: 'Neu bei uns',
       description:
-        'Neuheiten und saisonale Lieblinge – schau, was es Neues bei Cays gibt.',
-      regionLabel: 'Neu bei uns – wischen für mehr',
+        'Neuheiten und saisonale Lieblinge. Schau, was es Neues bei Cays gibt.',
+      regionLabel: 'Neu bei uns, wischen für mehr',
       previous: 'Zurück',
       next: 'Weiter',
       openPoster: 'Poster öffnen',
@@ -649,7 +649,7 @@ export const translations = {
       featuredCategories: 'Beliebte Kategorien',
       moreInMenu: '+ Mehr entdecken',
       cardDescription:
-        'Entdecken Sie eine Speisekarte für großzügige Frühstücke, süße Leckereien und erfrischende Getränke — ideal für ruhige Morgen und entspannte Besuche.',
+        'Entdecken Sie eine Speisekarte für großzügige Frühstücke, süße Leckereien und erfrischende Getränke, ideal für ruhige Morgen und entspannte Besuche.',
       exploreFullMenu: 'Speisekarte ansehen',
       bottomNote:
         'Frühstück, Waffeln, Kuchen, Eis, heiße und kalte Getränke und mehr.',
@@ -698,7 +698,7 @@ export const translations = {
           'Lange Frühstücke, entspannte Kaffeepausen und vertraute Geschmäcker kommen an einem warmen, einladenden Ort zusammen.',
         paragraphs: {
           first:
-            'Bei Cays soll sich jeder Besuch unkompliziert anfühlen — ob Sie nur kurz auf einen Kaffee vorbeikommen oder länger am Tisch bleiben.',
+            'Bei Cays soll sich jeder Besuch unkompliziert anfühlen, ob Sie nur kurz auf einen Kaffee vorbeikommen oder länger am Tisch bleiben.',
           second:
             'Speisekarte, Atmosphäre und Service stehen für Komfort, Gastfreundschaft und ein Erlebnis, zu dem man gerne zurückkehrt.',
         },
@@ -715,7 +715,7 @@ export const translations = {
           eyebrow: 'Atmosphäre',
           title: 'Warm und einladend',
           description:
-            'Der Raum soll ruhig, offen und angenehm wirken — für kurze Kaffeepausen genauso wie für längere Momente am Tisch.',
+            'Der Raum soll ruhig, offen und angenehm wirken, für kurze Kaffeepausen genauso wie für längere Momente am Tisch.',
         },
         menu: {
           eyebrow: 'Speisekarte',
@@ -1042,7 +1042,7 @@ export const translations = {
       eyebrow: 'Besuch',
       title: 'Besuch planen',
       description:
-        'Öffnungszeiten, Standort, Reservierungen und Kontaktdaten — alles an einem Ort.',
+        'Öffnungszeiten, Standort, Reservierungen und Kontaktdaten, alles an einem Ort.',
 
       openingHours: {
         title: 'Öffnungszeiten',
@@ -1109,7 +1109,7 @@ export const translations = {
 
     footer: {
       description:
-        'Frühstück, Eis und Kaffee im Herzen von Brombach — gemacht für ruhige Morgen, süße Pausen und entspannte Tagesmomente.',
+        'Frühstück, Eis und Kaffee im Herzen von Brombach, gemacht für ruhige Morgen, süße Pausen und entspannte Tagesmomente.',
       addressTitle: 'Adresse',
       address: {
         street: 'Schopfheimer Str. 1',

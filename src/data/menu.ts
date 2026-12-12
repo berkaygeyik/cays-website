@@ -25,21 +25,24 @@ const cakeImage2 = '/images/menu/cake-cherry-pie-coffee.jpg'
 const cakeImage3 = '/images/menu/cake-croissant-close-up.jpg'
 
 const hotDrinksImage = '/images/menu/hot-drinks-turkish-coffee.jpg'
-const hotDrinksImage2 = '/images/menu/hot-drinks-cappuccino.jpg'
-const hotDrinksImage3 = '/images/menu/hot-drinks.webp'
+// Unsplash License: Anna Kumpan (Irish coffee), Gaby Dyson (mulled wine)
+const hotDrinksImage2 = '/images/menu/hot-irish-coffee.webp'
+const hotDrinksImage3 = '/images/menu/hot-mulled-wine.webp'
 
 const coldDrinksImage = '/images/menu/cold-drinks-iced-tea-lemon-mint.jpg'
 const coldDrinksImage2 = '/images/menu/cold-drinks-iced-coffee.jpg'
-const coldDrinksImage3 = '/images/menu/cold-drinks-orange-juice.jpg'
+// Unsplash License: Annie Hatuanh (iced matcha)
+const coldDrinksImage3 = '/images/menu/cold-iced-matcha.webp'
 
 const spritzImage = '/images/menu/alcohol-spritz.webp'
 const alcoholImage = '/images/menu/alcohol-beer-glass-indoor.jpg'
 const alcoholImage2 = '/images/menu/alcohol-red-wine-pour.jpg'
 
 const homemadeImage = '/images/gallery/gallery-28.webp'
+const homemadeImage2 = '/images/menu/homemade-borek.webp' // Unsplash License: Ömer Haktan Bulut
 const iceCreamImage = '/images/menu/ice-cream.webp'
-const iceCreamImage2 = '/images/gallery/gallery-26.jpg'
-const iceCreamImage3 = '/images/gallery/gallery-25.jpg'
+const iceCreamImage2 = '/images/menu/ice-acai-bowl.webp' // Unsplash License: Vicky Ng
+const iceCreamImage3 = '/images/gallery/gallery-26.jpg'
 
 export const menuData: MenuSection[] = [
   {
@@ -406,7 +409,7 @@ export const menuData: MenuSection[] = [
       de: 'Frisch zubereitete Spezialitäten aus unserer Küche, wie Börek und Manti.',
     },
     image: homemadeImage,
-    images: [homemadeImage],
+    images: [homemadeImage, homemadeImage2],
     items: [
       {
         name: {
