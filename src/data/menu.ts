@@ -511,7 +511,7 @@ export const menuData: MenuSection[] = [
         price: 7.9,
         description: {
           en: 'With one scoop of ice cream, Kinder chocolate, fruit and chocolate sauce.',
-          de: 'Mit 1 Kugel Eis, Kinderschokolade, Früchten und Schokosauce.',
+          de: 'Mit 1 Kugel Eis, Kinderschokolade, Früchten und Schokosoße.',
         },
       },
       {
@@ -522,7 +522,7 @@ export const menuData: MenuSection[] = [
         price: 8.5,
         description: {
           en: 'Chocolate and pistachio ice cream, pistachios, pistachio topping and chocolate sauce.',
-          de: 'Schokoladen- und Pistazieneis, Pistazien, Pistazien-Topping und Schokosauce.',
+          de: 'Schokoladen- und Pistazieneis, Pistazien, Pistazien-Topping und Schokosoße.',
         },
       },
     ],
@@ -668,12 +668,12 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Cheesecake',
-          de: 'Käse Kuchen',
+          de: 'Käsekuchen',
         },
         price: 3.5,
         description: {
-          en: 'Homemade cake, varieties change with the season.',
-          de: 'Hausgemachter Kuchen, wechselnde Sorten je nach Saison.',
+          en: 'Classic cheesecake slice.',
+          de: 'Klassisches Käsekuchen-Stück.',
         },
       },
     ],
@@ -699,7 +699,7 @@ export const menuData: MenuSection[] = [
         price: 2.8,
         description: {
           en: 'Classic coffee crema.',
-          de: 'Klassischer Kaffee Creme.',
+          de: 'Klassischer Kaffee mit Crema.',
         },
       },
       {
@@ -727,7 +727,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Latte Macchiato',
-          de: 'Latte macchiato',
+          de: 'Latte Macchiato',
         },
         price: 3.9,
         description: {
@@ -749,7 +749,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Hot Chocolate',
-          de: 'Schokolade',
+          de: 'Heiße Schokolade',
         },
         price: 3.5,
         description: {
@@ -782,7 +782,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Double Espresso',
-          de: 'Dopp. Espresso',
+          de: 'Doppelter Espresso',
         },
         price: 3.5,
         description: {
@@ -793,7 +793,7 @@ export const menuData: MenuSection[] = [
       {
         name: {
           en: 'Espresso Macchiato',
-          de: 'Espresso macchiato',
+          de: 'Espresso Macchiato',
         },
         price: 2.9,
         description: {
@@ -809,7 +809,7 @@ export const menuData: MenuSection[] = [
         price: 3,
         description: {
           en: 'Black, herbal, rooibos, peppermint, green or fruit tea.',
-          de: 'Schwarz, Kräuter, Rooibos, Pfefferminze, Grün oder Früchte.',
+          de: 'Schwarztee, Kräutertee, Rooibos, Pfefferminze, Grüntee oder Früchtetee.',
         },
       },
       {
@@ -923,7 +923,7 @@ export const menuData: MenuSection[] = [
         price: 3.9,
         description: {
           en: '0.33 l. Peach, lemon, blueberry, pomegranate, mango-pineapple, cherry, melon or passion fruit.',
-          de: '0,33 l. Peach, Lemon, Blueberry, Pomegranate, Mango-Ananas, Cherry, Melon oder Passionsfrucht.',
+          de: '0,33 l. Pfirsich, Zitrone, Heidelbeere, Granatapfel, Mango-Ananas, Kirsche, Melone oder Passionsfrucht.',
         },
       },
       {

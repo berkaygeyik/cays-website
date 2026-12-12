@@ -113,7 +113,7 @@ function ContactPage() {
             </p>
 
             <p className="mt-1 text-[0.9rem] leading-6 text-black/62 sm:text-[0.94rem]">
-              79541 Lörrach, Brombach · Germany
+              79541 Lörrach, Brombach · {t.contactPage.info.address.country}
             </p>
           </div>
 
@@ -371,6 +371,17 @@ function ContactPage() {
             ))}
           </div>
 
+          <p className="mt-8 text-center text-[0.84rem] leading-6 text-black/50 sm:text-[0.88rem]">
+            {t.contactPage.info.loyalty.text}{' '}
+            <a
+              href="https://www.bohnly.com/c/cays-loerrach-brombach"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[var(--color-brand-dark)]/80 underline decoration-[var(--color-brand-dark)]/25 underline-offset-4 transition-colors hover:text-[var(--color-brand-dark)] hover:decoration-[var(--color-brand-dark)]/60"
+            >
+              {t.contactPage.info.loyalty.link} ↗
+            </a>
+          </p>
         </Container>
       </section>
     </div>

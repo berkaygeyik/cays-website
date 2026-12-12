@@ -65,7 +65,7 @@ export const newsItems: NewsItem[] = [
     height: 1536,
     title: { en: 'Matcha', de: 'Matcha' },
     caption: {
-      en: 'Matcha in three flavours: strawberry, mango and classic.',
+      en: 'Matcha in three flavors: strawberry, mango and classic.',
       de: 'Matcha in drei Sorten: Erdbeere, Mango und Classic.',
     },
   },
@@ -87,8 +87,8 @@ export const newsItems: NewsItem[] = [
     height: 1536,
     title: { en: 'Everything to go', de: 'Alles auch to go' },
     caption: {
-      en: 'Take your favourites with you.',
-      de: 'Nimm deine Lieblinge einfach mit.',
+      en: 'Take your favorites with you.',
+      de: 'Nehmen Sie Ihre Lieblinge einfach mit.',
     },
   },
 ]

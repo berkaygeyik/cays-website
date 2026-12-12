@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
+import { createPortal } from 'react-dom'
 import Container from './Container'
 import NazarBoncuguIcon from './NazarBoncuguIcon'
 import SectionHeading from './SectionHeading'
@@ -32,11 +33,153 @@ function ArrowIcon({ direction }: { direction: 'left' | 'right' }) {
   )
 }
 
+function Lightbox({
+  index,
+  onClose,
+  onChange,
+}: {
+  index: number
+  onClose: () => void
+  onChange: (next: number) => void
+}) {
+  const { t, language } = useTranslation()
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const prevRef = useRef<HTMLButtonElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  const item = newsItems[index]
+  const count = newsItems.length
+  const go = useCallback(
+    (step: 1 | -1) => onChange((index + step + count) % count),
+    [index, count, onChange],
+  )
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      else if (event.key === 'ArrowLeft') go(-1)
+      else if (event.key === 'ArrowRight') go(1)
+      else if (event.key === 'Tab') {
+        // Keep keyboard focus inside the dialog.
+        const order = [prevRef.current, nextRef.current, closeRef.current].filter(
+          (el): el is HTMLButtonElement => Boolean(el),
+        )
+        const at = order.indexOf(document.activeElement as HTMLButtonElement)
+        const nextAt = event.shiftKey
+          ? (at <= 0 ? order.length - 1 : at - 1)
+          : (at === order.length - 1 ? 0 : at + 1)
+        event.preventDefault()
+        order[nextAt]?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [go, onClose])
+
+  const title = item.title[language]
+  const caption = item.caption[language]
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#14112e]/88 px-4 py-6 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label={t.newsStrip.close}
+        className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-[#2f2a72] shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#14112e] sm:right-5 sm:top-5"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <figure
+        className="flex max-h-full w-full max-w-md flex-col items-center"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <img
+          key={item.id}
+          src={item.image}
+          width={item.width}
+          height={item.height}
+          alt={`${title}: ${caption}`}
+          className="max-h-[72vh] w-auto max-w-full rounded-[1.5rem] object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:max-h-[78vh]"
+        />
+        <figcaption className="mt-4 text-center text-white">
+          <span className="block text-[1.05rem] font-semibold">{title}</span>
+          <span className="mt-1 block text-[0.9rem] leading-6 text-white/72">
+            {caption}
+          </span>
+        </figcaption>
+      </figure>
+
+      <div
+        className="mt-4 flex items-center gap-4"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button
+          ref={prevRef}
+          type="button"
+          onClick={() => go(-1)}
+          aria-label={t.newsStrip.previous}
+          className="grid h-11 w-11 place-items-center rounded-full bg-white/90 text-[#2f2a72] transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <ArrowIcon direction="left" />
+        </button>
+        <span
+          aria-live="polite"
+          className="min-w-[4.5rem] text-center text-[0.8rem] font-semibold tabular-nums tracking-[0.14em] text-white/80"
+        >
+          {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+        </span>
+        <button
+          ref={nextRef}
+          type="button"
+          onClick={() => go(1)}
+          aria-label={t.newsStrip.next}
+          className="grid h-11 w-11 place-items-center rounded-full bg-white/90 text-[#2f2a72] transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <ArrowIcon direction="right" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function NewsStripSection() {
   const { t, language } = useTranslation()
   const scrollerRef = useRef<HTMLUListElement>(null)
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false })
   const [isDragging, setIsDragging] = useState(false)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
+
+  const closeLightbox = useCallback(() => {
+    setOpenIndex(null)
+    triggerRef.current?.focus()
+  }, [])
   const [metrics, setMetrics] = useState({ start: 0, size: 1 })
 
   const updateMetrics = useCallback(() => {
@@ -171,6 +314,20 @@ function NewsStripSection() {
                   target="_blank"
                   rel="noreferrer"
                   draggable={false}
+                  onClick={(event) => {
+                    // Plain clicks open the in-page viewer; modified clicks
+                    // (new tab etc.) still go to the image file.
+                    if (
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.button !== 0
+                    )
+                      return
+                    event.preventDefault()
+                    triggerRef.current = event.currentTarget
+                    setOpenIndex(index)
+                  }}
                   aria-label={`${t.newsStrip.openPoster}: ${title}`}
                   className="group block rounded-[1.75rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2f2a72] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f3ede5]"
                 >
@@ -278,6 +435,16 @@ function NewsStripSection() {
           </div>
         </div>
       </Container>
+
+      {openIndex !== null &&
+        createPortal(
+          <Lightbox
+            index={openIndex}
+            onClose={closeLightbox}
+            onChange={setOpenIndex}
+          />,
+          document.body,
+        )}
     </section>
   )
 }

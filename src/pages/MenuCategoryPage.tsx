@@ -151,7 +151,11 @@ function MenuCategoryPage() {
                 )}
 
                 {secondaryImages.length > 0 && (
-                  <div className="grid grid-cols-2 gap-5">
+                  <div
+                    className={`grid gap-5 ${
+                      secondaryImages.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                    }`}
+                  >
                     {secondaryImages.map((image, index) => (
                       <div
                         key={`${section.slug}-image-${index + 1}`}

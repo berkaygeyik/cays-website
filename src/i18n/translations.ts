@@ -33,11 +33,12 @@ export const translations = {
       eyebrow: "What's New",
       title: 'New at Cays',
       description:
-        'Fresh arrivals and seasonal favourites. See what is new at Cays.',
+        'Fresh arrivals and seasonal favorites. See what is new at Cays.',
       regionLabel: 'New at Cays, swipe to see more',
       previous: 'Previous',
       next: 'Next',
       openPoster: 'Open poster',
+      close: 'Close',
     },
 
     menuPreview: {
@@ -212,6 +213,7 @@ export const translations = {
           title: 'Address',
           locationLabel: 'Location',
           directions: 'Get Directions',
+          country: 'Germany',
         },
         hours: {
           title: 'Opening Hours',
@@ -224,6 +226,10 @@ export const translations = {
           title: 'Contact Details',
           phoneLabel: 'Telephone',
           instagramLabel: 'Instagram',
+        },
+        loyalty: {
+          text: 'Collect stamps with our digital loyalty card.',
+          link: 'Open on Bohnly',
         },
       },
 
@@ -554,7 +560,7 @@ export const translations = {
     privacyPage: {
       eyebrow: "Legal",
       title: "Privacy Policy",
-      updated: "Last updated: November 2026",
+      updated: "Last updated: December 2026",
       sections: [
         {
           heading: "1. Controller",
@@ -566,14 +572,14 @@ export const translations = {
           heading: "2. Hosting and server log files",
           paragraphs: [
             "This website is hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. When you visit the website, technically necessary data such as your IP address, date and time of access, the page requested and your browser type is processed in server log files.",
-            "The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in a secure and stable operation of the website). Vercel is certified under the EU-US Data Privacy Framework, which the European Commission recognises as providing an adequate level of data protection for transfers to the USA.",
+            "The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in a secure and stable operation of the website). Vercel is certified under the EU-US Data Privacy Framework, which the European Commission recognizes as providing an adequate level of data protection for transfers to the USA.",
           ],
         },
         {
           heading: "3. Contact and reservation forms",
           paragraphs: [
-            "If you send us a message or a table or event reservation through the forms on this website, we process the data you enter, such as your name, email address, phone number, date, number of guests and your message, in order to answer your enquiry or handle your reservation.",
-            "Form submissions are forwarded to us by email through the service Web3Forms (web3forms.com), which is operated by Web3Creative from India. Where data is transferred to countries outside the EU, this is based on standard contractual clauses. According to the provider, form submissions are stored on its servers for up to three years. The legal basis is Art. 6 (1) (b) GDPR where your enquiry relates to a reservation or contract, and otherwise Art. 6 (1) (f) GDPR. We delete your data once it is no longer needed for this purpose, unless statutory retention obligations apply.",
+            "If you send us a message or a table or event reservation through the forms on this website, we process the data you enter, such as your name, email address, phone number, date, number of guests and your message, in order to answer your inquiry or handle your reservation.",
+            "Form submissions are forwarded to us by email through the service Web3Forms (web3forms.com), which is operated by Web3Creative from India. Where data is transferred to countries outside the EU, this is based on standard contractual clauses. According to the provider, form submissions are stored on its servers for up to three years. The legal basis is Art. 6 (1) (b) GDPR where your inquiry relates to a reservation or contract, and otherwise Art. 6 (1) (f) GDPR. We delete your data once it is no longer needed for this purpose, unless statutory retention obligations apply.",
           ],
         },
         {
@@ -585,7 +591,7 @@ export const translations = {
         {
           heading: "5. Links to other websites",
           paragraphs: [
-            "This website contains links to Instagram (Meta Platforms Ireland Limited) and a link to directions on Google Maps. These are plain links: data is only transmitted to these providers once you click on them.",
+            "This website contains links to Instagram (Meta Platforms Ireland Limited), to directions on Google Maps and to our digital loyalty card on Bohnly (bohnly.com). These are plain links: data is only transmitted to these providers once you click on them.",
           ],
         },
         {
@@ -634,11 +640,12 @@ export const translations = {
       eyebrow: 'Aktuelles',
       title: 'Neu bei uns',
       description:
-        'Neuheiten und saisonale Lieblinge. Schau, was es Neues bei Cays gibt.',
+        'Neuheiten und saisonale Lieblinge. Entdecken Sie, was es Neues bei Cays gibt.',
       regionLabel: 'Neu bei uns, wischen für mehr',
       previous: 'Zurück',
       next: 'Weiter',
       openPoster: 'Poster öffnen',
+      close: 'Schließen',
     },
 
     menuPreview: {
@@ -695,7 +702,7 @@ export const translations = {
         eyebrow: 'Über Cays',
         title: 'Ein Café für ruhige Morgen',
         description:
-          'Lange Frühstücke, entspannte Kaffeepausen und vertraute Geschmäcker kommen an einem warmen, einladenden Ort zusammen.',
+          'Lange Frühstücke, entspannte Kaffeepausen und vertraute Aromen kommen an einem warmen, einladenden Ort zusammen.',
         paragraphs: {
           first:
             'Bei Cays soll sich jeder Besuch unkompliziert anfühlen, ob Sie nur kurz auf einen Kaffee vorbeikommen oder länger am Tisch bleiben.',
@@ -719,7 +726,7 @@ export const translations = {
         },
         menu: {
           eyebrow: 'Speisekarte',
-          title: 'Vertraute, gemütliche Geschmäcker',
+          title: 'Vertraute, wohltuende Aromen',
           description:
             'Unsere Speisekarte setzt auf großzügige, zugängliche Auswahl für Frühstück, Kaffee und süße Café-Momente.',
         },
@@ -813,6 +820,7 @@ export const translations = {
           title: 'Adresse',
           locationLabel: 'Standort',
           directions: 'Route anzeigen',
+          country: 'Deutschland',
         },
         hours: {
           title: 'Öffnungszeiten',
@@ -825,6 +833,10 @@ export const translations = {
           title: 'Kontaktdaten',
           phoneLabel: 'Telefon',
           instagramLabel: 'Instagram',
+        },
+        loyalty: {
+          text: 'Stempel sammeln mit unserer digitalen Treuekarte.',
+          link: 'Bei Bohnly öffnen',
         },
       },
 
@@ -1066,7 +1078,7 @@ export const translations = {
         main: 'Formular, DM oder Telefon',
         description: 'Per Formular reservieren oder direkt melden',
         noteLabel: 'Gut zu wissen',
-        note: 'Reservierungen werden am Wochenende empfohlen.',
+        note: 'Am Wochenende empfehlen wir eine Reservierung.',
       },
 
       contact: {
@@ -1155,7 +1167,7 @@ export const translations = {
     privacyPage: {
       eyebrow: "Rechtliches",
       title: "Datenschutzerklärung",
-      updated: "Stand: November 2026",
+      updated: "Stand: Dezember 2026",
       sections: [
         {
           heading: "1. Verantwortlicher",
@@ -1186,7 +1198,7 @@ export const translations = {
         {
           heading: "5. Links zu anderen Websites",
           paragraphs: [
-            "Diese Website enthält Links zu Instagram (Meta Platforms Ireland Limited) sowie einen Link zur Wegbeschreibung bei Google Maps. Es handelt sich um einfache Links: Daten werden erst an diese Anbieter übermittelt, wenn Sie sie anklicken.",
+            "Diese Website enthält Links zu Instagram (Meta Platforms Ireland Limited), zur Wegbeschreibung bei Google Maps sowie zu unserer digitalen Treuekarte bei Bohnly (bohnly.com). Es handelt sich um einfache Links: Daten werden erst an diese Anbieter übermittelt, wenn Sie sie anklicken.",
           ],
         },
         {
