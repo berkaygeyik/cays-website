@@ -148,11 +148,13 @@ function Hero({ scrollTargetId = 'featured-section' }: HeroProps) {
                 }}
               />
 
-              <img
-                src={logo}
-                alt={t.hero.logoAlt}
-                className="relative z-10 h-16 w-auto object-contain md:h-24 lg:h-28"
-              />
+              <h1 className="relative z-10 flex justify-center">
+                <img
+                  src={logo}
+                  alt={t.hero.logoAlt}
+                  className="h-16 w-auto object-contain md:h-24 lg:h-28"
+                />
+              </h1>
             </div>
 
             <p

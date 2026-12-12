@@ -1,16 +1,20 @@
 import { useState, type SubmitEvent } from 'react'
 import Container from '../components/Container'
+import FormHoneypot from '../components/FormHoneypot'
 import NazarBoncuguIcon from '../components/NazarBoncuguIcon'
 import { useTranslation } from '../i18n/useTranslation'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { buildEventReservationMessage } from '../utils/formMessages'
+import { todayISO } from '../utils/openingHours'
+import { isHoneypotFilled } from '../utils/honeypot'
 import { submitToWeb3Forms } from '../utils/web3forms'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
 function EventReservationPage() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const [status, setStatus] = useState<SubmitStatus>('idle')
+  const [date, setDate] = useState('')
 
   usePageMeta(
     `${t.eventReservationPage.hero.title} | Cays`,
@@ -19,10 +23,20 @@ function EventReservationPage() {
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (status === 'sending') return
 
     const form = event.currentTarget
     const data = new FormData(form)
-    const { subject, fields } = buildEventReservationMessage(data)
+
+    // A bot filled the hidden field: pretend it worked and send nothing.
+    if (isHoneypotFilled(data)) {
+      setStatus('success')
+      form.reset()
+      setDate('')
+      return
+    }
+
+    const { subject, fields } = buildEventReservationMessage(data, language)
     const replyTo = data.get('email')
 
     setStatus('sending')
@@ -36,6 +50,7 @@ function EventReservationPage() {
     if (success) {
       setStatus('success')
       form.reset()
+      setDate('')
     } else {
       setStatus('error')
     }
@@ -127,7 +142,14 @@ function EventReservationPage() {
                   </p>
                 </div>
 
-                <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+                <form
+                  className="mt-8 space-y-5 relative"
+                  onSubmit={handleSubmit}
+                  onChange={() => {
+                    if (status === 'success' || status === 'error') setStatus('idle')
+                  }}
+                >
+                  <FormHoneypot />
                   <div className="grid gap-5 md:grid-cols-2">
                     <label className="block" htmlFor="fullName">
                       <span className="mb-2.5 block text-[0.8rem] font-semibold tracking-[0.04em] text-[var(--color-text)]/72">
@@ -140,6 +162,8 @@ function EventReservationPage() {
                       <input
                         id="fullName"
                         name="fullName"
+                        autoComplete="name"
+                        maxLength={100}
                         type="text"
                         placeholder={
                           t.eventReservationPage.form.fields.fullName
@@ -161,6 +185,8 @@ function EventReservationPage() {
                       <input
                         id="email"
                         name="email"
+                        autoComplete="email"
+                        maxLength={120}
                         type="email"
                         placeholder={
                           t.eventReservationPage.form.fields.email.placeholder
@@ -183,6 +209,10 @@ function EventReservationPage() {
                       <input
                         id="phone"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
+                        minLength={6}
+                        maxLength={30}
                         type="tel"
                         placeholder={
                           t.eventReservationPage.form.fields.phone.placeholder
@@ -236,6 +266,9 @@ function EventReservationPage() {
                         id="preferredDate"
                         name="preferredDate"
                         type="date"
+                        min={todayISO()}
+                        value={date}
+                        onChange={(event) => setDate(event.target.value)}
                         required
                         className="w-full rounded-[16px] border border-[#e4d9cc] bg-[#fcf8f3] px-4 py-3.5 text-[15px] text-[var(--color-text)] outline-none transition duration-200 focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45"
                       />
@@ -269,6 +302,8 @@ function EventReservationPage() {
                       <input
                         id="guestCount"
                         name="guestCount"
+                        inputMode="numeric"
+                        max="100"
                         type="number"
                         min="1"
                         placeholder={
@@ -288,6 +323,7 @@ function EventReservationPage() {
                     <textarea
                       id="details"
                       name="details"
+                      maxLength={1500}
                       rows={6}
                       placeholder={
                         t.eventReservationPage.form.fields.details.placeholder
@@ -303,6 +339,7 @@ function EventReservationPage() {
                     <textarea
                       id="specialRequests"
                       name="specialRequests"
+                      maxLength={1500}
                       rows={5}
                       placeholder={
                         t.eventReservationPage.form.fields.specialRequests
@@ -324,13 +361,19 @@ function EventReservationPage() {
                     </button>
 
                     {status === 'success' && (
-                      <p className="text-[0.86rem] font-medium text-[#2f8f57]">
+                      <p
+                        role="status"
+                        className="text-[0.86rem] font-medium text-[#2f8f57]"
+                      >
                         {t.common.formStatus.success}
                       </p>
                     )}
 
                     {status === 'error' && (
-                      <p className="text-[0.86rem] font-medium text-[#c1473f]">
+                      <p
+                        role="alert"
+                        className="text-[0.86rem] font-medium text-[#c1473f]"
+                      >
                         {t.common.formStatus.error}
                       </p>
                     )}

@@ -543,6 +543,7 @@ export const translations = {
     impressumPage: {
       eyebrow: 'Legal',
       title: 'Legal Notice (Impressum)',
+      metaDescription: 'Legal notice and operator details for the Cays café website in Lörrach-Brombach.',
       infoHeading: 'Information according to § 5 DDG',
       operatorLabel: 'Operator',
       addressLabel: 'Address',
@@ -560,6 +561,7 @@ export const translations = {
     privacyPage: {
       eyebrow: "Legal",
       title: "Privacy Policy",
+      metaDescription: "How the Cays website handles your data: hosting, contact and reservation forms, and local storage.",
       updated: "Last updated: December 2026",
       sections: [
         {
@@ -1150,6 +1152,7 @@ export const translations = {
     impressumPage: {
       eyebrow: 'Rechtliches',
       title: 'Impressum',
+      metaDescription: 'Impressum und Betreiberangaben der Website des Cafés Cays in Lörrach-Brombach.',
       infoHeading: 'Angaben gemäß § 5 DDG',
       operatorLabel: 'Betreiber',
       addressLabel: 'Anschrift',
@@ -1167,6 +1170,7 @@ export const translations = {
     privacyPage: {
       eyebrow: "Rechtliches",
       title: "Datenschutzerklärung",
+      metaDescription: "So geht die Cays-Website mit Ihren Daten um: Hosting, Kontakt- und Reservierungsformulare sowie lokaler Speicher.",
       updated: "Stand: Dezember 2026",
       sections: [
         {

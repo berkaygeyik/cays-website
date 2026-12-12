@@ -1,16 +1,20 @@
 import { useState, type SubmitEvent } from 'react'
 import Container from '../components/Container'
+import FormHoneypot from '../components/FormHoneypot'
 import NazarBoncuguIcon from '../components/NazarBoncuguIcon'
 import { useTranslation } from '../i18n/useTranslation'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { buildTableReservationMessage } from '../utils/formMessages'
+import { OPENING_TIME, getClosingTime, todayISO } from '../utils/openingHours'
+import { isHoneypotFilled } from '../utils/honeypot'
 import { submitToWeb3Forms } from '../utils/web3forms'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
 function TableReservationPage() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const [status, setStatus] = useState<SubmitStatus>('idle')
+  const [date, setDate] = useState('')
 
   usePageMeta(
     `${t.tableReservationPage.hero.title} | Cays`,
@@ -27,10 +31,20 @@ function TableReservationPage() {
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (status === 'sending') return
 
     const form = event.currentTarget
     const data = new FormData(form)
-    const { subject, fields } = buildTableReservationMessage(data)
+
+    // A bot filled the hidden field: pretend it worked and send nothing.
+    if (isHoneypotFilled(data)) {
+      setStatus('success')
+      form.reset()
+      setDate('')
+      return
+    }
+
+    const { subject, fields } = buildTableReservationMessage(data, language)
     const replyTo = data.get('email')
 
     setStatus('sending')
@@ -44,6 +58,7 @@ function TableReservationPage() {
     if (success) {
       setStatus('success')
       form.reset()
+      setDate('')
     } else {
       setStatus('error')
     }
@@ -104,9 +119,13 @@ function TableReservationPage() {
                 </div>
 
                 <form
-                  className="mt-7 space-y-5 sm:mt-8"
+                  className="mt-7 space-y-5 sm:mt-8 relative"
                   onSubmit={handleSubmit}
+                  onChange={() => {
+                    if (status === 'success' || status === 'error') setStatus('idle')
+                  }}
                 >
+                  <FormHoneypot />
                   <div className="grid gap-5 md:grid-cols-2">
                     <label className="block" htmlFor="firstName">
                       <span className="mb-2.5 block text-[0.78rem] font-semibold tracking-[0.04em] text-[var(--color-text)]/72 sm:text-[0.8rem]">
@@ -119,6 +138,8 @@ function TableReservationPage() {
                       <input
                         id="firstName"
                         name="firstName"
+                        autoComplete="given-name"
+                        maxLength={60}
                         type="text"
                         placeholder={
                           t.tableReservationPage.form.fields.firstName
@@ -136,6 +157,8 @@ function TableReservationPage() {
                       <input
                         id="lastName"
                         name="lastName"
+                        autoComplete="family-name"
+                        maxLength={60}
                         type="text"
                         placeholder={
                           t.tableReservationPage.form.fields.lastName
@@ -158,6 +181,8 @@ function TableReservationPage() {
                       <input
                         id="email"
                         name="email"
+                        autoComplete="email"
+                        maxLength={120}
                         type="email"
                         placeholder={
                           t.tableReservationPage.form.fields.email.placeholder
@@ -178,6 +203,10 @@ function TableReservationPage() {
                       <input
                         id="phone"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
+                        minLength={6}
+                        maxLength={30}
                         type="tel"
                         placeholder={
                           t.tableReservationPage.form.fields.phone.placeholder
@@ -201,6 +230,9 @@ function TableReservationPage() {
                         id="date"
                         name="date"
                         type="date"
+                        min={todayISO()}
+                        value={date}
+                        onChange={(event) => setDate(event.target.value)}
                         required
                         className="w-full rounded-[15px] border border-[#e4d9cc] bg-[#fcf8f3] px-4 py-3.5 text-[15px] text-[var(--color-text)] outline-none transition duration-200 focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[16px]"
                       />
@@ -218,6 +250,8 @@ function TableReservationPage() {
                         id="time"
                         name="time"
                         type="time"
+                        min={OPENING_TIME}
+                        max={date ? getClosingTime(date) : '21:00'}
                         required
                         className="w-full rounded-[15px] border border-[#e4d9cc] bg-[#fcf8f3] px-4 py-3.5 text-[15px] text-[var(--color-text)] outline-none transition duration-200 focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[16px]"
                       />
@@ -258,11 +292,12 @@ function TableReservationPage() {
                     <textarea
                       id="notes"
                       name="notes"
+                      maxLength={1500}
                       rows={5}
                       placeholder={
                         t.tableReservationPage.form.fields.notes.placeholder
                       }
-                      className="w-full resize-none rounded-[17px] border border-[#e4d9cc] bg-[#fcf8f3] px-4 py-4 text-[15px] leading-7 text-[var(--color-text)] outline-none transition duration-200 placeholder:text-black/34 focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[18px] md:rows-6"
+                      className="w-full resize-none rounded-[17px] border border-[#e4d9cc] bg-[#fcf8f3] px-4 py-4 text-[15px] leading-7 text-[var(--color-text)] outline-none transition duration-200 placeholder:text-black/34 focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[18px]"
                     />
                   </label>
 
@@ -278,13 +313,19 @@ function TableReservationPage() {
                     </button>
 
                     {status === 'success' && (
-                      <p className="text-[0.86rem] font-medium text-[#2f8f57]">
+                      <p
+                        role="status"
+                        className="text-[0.86rem] font-medium text-[#2f8f57]"
+                      >
                         {t.common.formStatus.success}
                       </p>
                     )}
 
                     {status === 'error' && (
-                      <p className="text-[0.86rem] font-medium text-[#c1473f]">
+                      <p
+                        role="alert"
+                        className="text-[0.86rem] font-medium text-[#c1473f]"
+                      >
                         {t.common.formStatus.error}
                       </p>
                     )}

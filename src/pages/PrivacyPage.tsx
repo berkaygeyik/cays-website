@@ -6,7 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 function PrivacyPage() {
   const { t } = useTranslation()
 
-  usePageMeta(`${t.privacyPage.title} | Cays`)
+  usePageMeta(`${t.privacyPage.title} | Cays`, t.privacyPage.metaDescription)
 
   return (
     <div className="bg-[#f7f3ee] text-[var(--color-text)]">

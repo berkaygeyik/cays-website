@@ -3,26 +3,37 @@ import { FaInstagram } from 'react-icons/fa'
 import { FiClock, FiMapPin, FiPhone } from 'react-icons/fi'
 import { MdOutlineEmail } from 'react-icons/md'
 import Container from '../components/Container'
+import FormHoneypot from '../components/FormHoneypot'
 import NazarBoncuguIcon from '../components/NazarBoncuguIcon'
 import { useTranslation } from '../i18n/useTranslation'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { buildContactMessage } from '../utils/formMessages'
+import { isHoneypotFilled } from '../utils/honeypot'
 import { submitToWeb3Forms } from '../utils/web3forms'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
 function ContactPage() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const [status, setStatus] = useState<SubmitStatus>('idle')
 
   usePageMeta(`${t.contactPage.hero.title} | Cays`, t.contactPage.hero.description)
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (status === 'sending') return
 
     const form = event.currentTarget
     const data = new FormData(form)
-    const { subject, fields } = buildContactMessage(data)
+
+    // A bot filled the hidden field: pretend it worked and send nothing.
+    if (isHoneypotFilled(data)) {
+      setStatus('success')
+      form.reset()
+      return
+    }
+
+    const { subject, fields } = buildContactMessage(data, language)
     const replyTo = data.get('email')
 
     setStatus('sending')
@@ -66,6 +77,8 @@ function ContactPage() {
     {
       id: 'firstName',
       name: 'firstName',
+      autoComplete: 'given-name',
+      maxLength: 60,
       label: t.contactPage.form.fields.firstName.label,
       type: 'text',
       placeholder: t.contactPage.form.fields.firstName.placeholder,
@@ -74,6 +87,8 @@ function ContactPage() {
     {
       id: 'lastName',
       name: 'lastName',
+      autoComplete: 'family-name',
+      maxLength: 60,
       label: t.contactPage.form.fields.lastName.label,
       type: 'text',
       placeholder: t.contactPage.form.fields.lastName.placeholder,
@@ -82,6 +97,8 @@ function ContactPage() {
     {
       id: 'email',
       name: 'email',
+      autoComplete: 'email',
+      maxLength: 120,
       label: t.contactPage.form.fields.email.label,
       type: 'email',
       placeholder: t.contactPage.form.fields.email.placeholder,
@@ -90,6 +107,8 @@ function ContactPage() {
     {
       id: 'subject',
       name: 'subject',
+      autoComplete: 'off',
+      maxLength: 150,
       label: t.contactPage.form.fields.subject.label,
       type: 'text',
       placeholder: t.contactPage.form.fields.subject.placeholder,
@@ -279,7 +298,14 @@ function ContactPage() {
                 </p>
               </div>
 
-              <form className="mt-7 space-y-5 sm:mt-8" onSubmit={handleSubmit}>
+              <form
+                className="relative mt-7 space-y-5 sm:mt-8"
+                onSubmit={handleSubmit}
+                onChange={() => {
+                  if (status === 'success' || status === 'error') setStatus('idle')
+                }}
+              >
+                <FormHoneypot />
                 <div className="grid gap-5 md:grid-cols-2">
                   {formFields.map((field) => (
                     <label key={field.id} htmlFor={field.id} className="block">
@@ -297,6 +323,8 @@ function ContactPage() {
                         id={field.id}
                         name={field.name}
                         type={field.type}
+                        autoComplete={field.autoComplete}
+                        maxLength={field.maxLength}
                         placeholder={field.placeholder}
                         required={field.required}
                         className="w-full rounded-[16px] border border-[#e2d7ca] bg-[#fcf8f3] px-4 py-3.5 text-[15px] text-[var(--color-text)] outline-none transition focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[18px]"
@@ -314,10 +342,11 @@ function ContactPage() {
                   <textarea
                     id="message"
                     name="message"
+                    maxLength={1500}
                     rows={6}
                     required
                     placeholder={t.contactPage.form.fields.message.placeholder}
-                    className="w-full resize-none rounded-[18px] border border-[#e2d7ca] bg-[#fcf8f3] px-4 py-4 text-[15px] leading-7 text-[var(--color-text)] outline-none transition focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[22px] md:rows-7"
+                    className="w-full resize-none rounded-[18px] border border-[#e2d7ca] bg-[#fcf8f3] px-4 py-4 text-[15px] leading-7 text-[var(--color-text)] outline-none transition focus:border-[var(--color-brand-dark)]/35 focus:bg-white focus:ring-2 focus:ring-[var(--color-accent-blue)]/45 sm:rounded-[22px]"
                   />
                 </label>
 
@@ -333,13 +362,13 @@ function ContactPage() {
                   </button>
 
                   {status === 'success' && (
-                    <p className="text-[0.86rem] font-medium text-[#2f8f57]">
+                    <p role="status" className="text-[0.86rem] font-medium text-[#2f8f57]">
                       {t.common.formStatus.success}
                     </p>
                   )}
 
                   {status === 'error' && (
-                    <p className="text-[0.86rem] font-medium text-[#c1473f]">
+                    <p role="alert" className="text-[0.86rem] font-medium text-[#c1473f]">
                       {t.common.formStatus.error}
                     </p>
                   )}

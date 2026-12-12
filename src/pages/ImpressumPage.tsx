@@ -6,7 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 function ImpressumPage() {
   const { t } = useTranslation()
 
-  usePageMeta(`${t.impressumPage.title} | Cays`)
+  usePageMeta(`${t.impressumPage.title} | Cays`, t.impressumPage.metaDescription)
 
   return (
     <div className="bg-[#f7f3ee] text-[var(--color-text)]">

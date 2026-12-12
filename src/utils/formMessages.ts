@@ -1,4 +1,4 @@
-import { translations } from '../i18n/translations'
+import { translations, type Language } from '../i18n/translations'
 
 // Bildirim e-postalarındaki alan etiketleri site dilinden bağımsız olarak
 // hep Almanca — sadece kullanıcının serbest metin olarak yazdığı alanlar
@@ -6,6 +6,9 @@ import { translations } from '../i18n/translations'
 // isimlendirilmiş alan olarak gidiyor, e-posta şablonundaki tabloyu onlar
 // oluşturuyor.
 const de = translations.de
+
+// Lets the café reply in the language the guest used on the site.
+const LANGUAGE_LABEL = 'Sprache der Website'
 
 export type FormField = { label: string; value: string }
 
@@ -24,7 +27,7 @@ function buildFields(
     .map(([label, value]) => ({ label, value: String(value) }))
 }
 
-export function buildContactMessage(data: FormData) {
+export function buildContactMessage(data: FormData, language: Language) {
   const f = de.contactPage.form.fields
 
   return {
@@ -35,11 +38,12 @@ export function buildContactMessage(data: FormData) {
       [f.email.label, data.get('email')],
       [f.subject.label, data.get('subject')],
       [f.message.label, data.get('message')],
+      [LANGUAGE_LABEL, language.toUpperCase()],
     ]),
   }
 }
 
-export function buildTableReservationMessage(data: FormData) {
+export function buildTableReservationMessage(data: FormData, language: Language) {
   const f = de.tableReservationPage.form.fields
 
   return {
@@ -53,11 +57,12 @@ export function buildTableReservationMessage(data: FormData) {
       [f.time.label, data.get('time')],
       [f.guests.label, data.get('guests')],
       [f.notes.label, data.get('notes')],
+      [LANGUAGE_LABEL, language.toUpperCase()],
     ]),
   }
 }
 
-export function buildEventReservationMessage(data: FormData) {
+export function buildEventReservationMessage(data: FormData, language: Language) {
   const f = de.eventReservationPage.form.fields
   const eventTypeValue = data.get('eventType')
   const eventTypeLabels: Record<string, string> = {
@@ -81,6 +86,7 @@ export function buildEventReservationMessage(data: FormData) {
       [f.guestCount.label, data.get('guestCount')],
       [f.details.label, data.get('details')],
       [f.specialRequests.label, data.get('specialRequests')],
+      [LANGUAGE_LABEL, language.toUpperCase()],
     ]),
   }
 }
