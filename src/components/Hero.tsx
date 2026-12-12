@@ -101,7 +101,7 @@ function Hero({ scrollTargetId = 'featured-section' }: HeroProps) {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.42),transparent_58%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,214,153,0.10),transparent_42%)]" />
 
-      <div className="relative flex min-h-[100svh] items-center justify-center text-center">
+      <div className="relative flex min-h-[100svh] items-center justify-center pb-32 text-center sm:pb-28">
         <Container>
           <div className="mx-auto flex max-w-4xl flex-col items-center pt-24 md:pt-32">
             <p
