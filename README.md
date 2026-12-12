@@ -125,7 +125,7 @@ persisted to `localStorage`. When adding UI copy, add the key to **both** the
 
 `index.html` includes Open Graph/Twitter meta tags and `CafeOrCoffeeShop`
 JSON-LD structured data, and `public/robots.txt` / `public/sitemap.xml` list
-the site. They all point at the production domain `https://caysbrombach.com`.
+the site. They all point at the production domain `https://cays-brombach.de`.
 If the domain ever changes, update it in those three files (and `server_name`
 in `deploy/nginx.conf.example`).
 

@@ -4,7 +4,7 @@
 
 server {
     listen 80;
-    server_name caysbrombach.com www.caysbrombach.com;
+    server_name cays-brombach.de www.cays-brombach.de;
 
     root /var/www/cays;
     index index.html;
