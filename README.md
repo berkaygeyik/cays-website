@@ -89,6 +89,17 @@ without a page reload. Email field labels are always built in German
 visitor types is passed through unchanged. The Web3Forms access key is a
 public, client-side key by design.
 
+There are two delivery modes, picked when the site is built
+(`src/utils/formApi.ts`):
+
+- **Default (Vercel):** everything goes through Web3Forms as described above.
+- **`VITE_BACKEND=hetzner` (own web server with PHP):** the forms post to
+  `/api/reservation.php` (`server/api/`). Table and event requests reach the
+  café as a mail with "confirm" and "decline" buttons; one tap on the button and
+  one confirm tap on a small page sends the guest an automatic mail (German or
+  English). The privacy page switches to the matching text. Setup and test steps
+  are in `server/README.md`.
+
 ## Deployment
 
 The site is a static build (`npm run build` → `dist/`) and runs on Vercel and on
@@ -102,6 +113,10 @@ otherwise a direct visit or a page refresh returns 404.
   - Apache: `public/.htaccess` is copied into `dist/` by the build and does the
     rewrite (needs `mod_rewrite` and `AllowOverride FileInfo` or `All`).
   - nginx: use `deploy/nginx.conf.example` as a starting point.
+- **Own server with the reservation backend:** build with
+  `VITE_BACKEND=hetzner npm run build`, upload `dist/` and `server/api/` (as
+  `api/`), and follow `server/README.md`. Keep the Vercel build without that
+  variable until the new server has proven stable.
 - The site expects to live at the **root of its domain** (asset and image paths
   start with `/`). Serving it from a sub-folder needs `base` set in
   `vite.config.ts`.
@@ -133,10 +148,9 @@ in `deploy/nginx.conf.example`).
 
 - `src/pages/ImpressumPage.tsx` and the privacy policy (`privacyPage` in
   `src/i18n/translations.ts`) are generic texts and have not had a legal
-  review. The Hosting section of the privacy policy still names Vercel; update
-  it when the site moves to its final web server.
-- Once the domain is live, restrict the Web3Forms access key to it in the
-  Web3Forms dashboard.
+  review. The Hosting and Forms sections have a Hetzner variant that is shown
+  automatically with `VITE_BACKEND=hetzner`; it claims a data processing
+  agreement, so accept Hetzner's AVV before going live.
 
 ## License & content
 

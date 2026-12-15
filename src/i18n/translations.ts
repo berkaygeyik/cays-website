@@ -565,6 +565,23 @@ export const translations = {
       title: "Privacy Policy",
       metaDescription: "How the Cays website handles your data: hosting, contact and reservation forms, and local storage.",
       updated: "Last updated: December 2026",
+      selfHosted: {
+        hosting: {
+          heading: "2. Hosting and server log files",
+          paragraphs: [
+            "This website is hosted by Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, on servers located in Germany. When you visit the website, technically necessary data such as your IP address, date and time of access, the page requested and your browser type is processed in server log files. We have concluded a data processing agreement with Hetzner.",
+            "The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in a secure and stable operation of the website).",
+          ],
+        },
+        forms: {
+          heading: "3. Contact and reservation forms",
+          paragraphs: [
+            "If you send us a message or a table or event reservation through the forms on this website, we process the data you enter, such as your name, email address, phone number, date, number of guests and your message, in order to answer your inquiry or handle your reservation. The data is sent to our own server in Germany and forwarded to us by email.",
+            "For reservations, the request is stored on our server until we have confirmed or declined it. Once we have decided, you automatically receive an email from us with our answer, and the stored request is deleted immediately. Requests that remain unanswered are deleted automatically after 90 days at the latest. To protect the forms against abuse, a shortened, irreversibly hashed form of your IP address is kept for a maximum of 24 hours.",
+            "The legal basis is Art. 6 (1) (b) GDPR where your inquiry relates to a reservation or contract, and otherwise Art. 6 (1) (f) GDPR. The emails with your inquiry are kept in our mailbox only as long as they are needed for this purpose, unless statutory retention obligations apply.",
+          ],
+        },
+      },
       sections: [
         {
           heading: "1. Controller",
@@ -1176,6 +1193,23 @@ export const translations = {
       title: "Datenschutzerklärung",
       metaDescription: "So geht die Cays-Website mit Ihren Daten um: Hosting, Kontakt- und Reservierungsformulare sowie lokaler Speicher.",
       updated: "Stand: Dezember 2026",
+      selfHosted: {
+        hosting: {
+          heading: "2. Hosting und Server-Logfiles",
+          paragraphs: [
+            "Diese Website wird bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland, auf Servern in Deutschland gehostet. Beim Aufruf der Website werden technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite und Ihr Browsertyp in Server-Logfiles verarbeitet. Mit Hetzner haben wir einen Vertrag zur Auftragsverarbeitung geschlossen.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb der Website).",
+          ],
+        },
+        forms: {
+          heading: "3. Kontakt- und Reservierungsformulare",
+          paragraphs: [
+            "Wenn Sie uns über die Formulare auf dieser Website eine Nachricht, eine Tisch- oder eine Eventreservierung senden, verarbeiten wir die von Ihnen eingegebenen Daten, etwa Name, E-Mail-Adresse, Telefonnummer, Datum, Personenzahl und Ihre Nachricht, um Ihre Anfrage zu beantworten oder Ihre Reservierung zu bearbeiten. Die Daten werden an unseren eigenen Server in Deutschland übermittelt und von dort per E-Mail an uns weitergeleitet.",
+            "Bei Reservierungen wird die Anfrage auf unserem Server gespeichert, bis wir sie bestätigt oder abgelehnt haben. Sobald wir entschieden haben, erhalten Sie automatisch eine E-Mail mit unserer Antwort, und die gespeicherte Anfrage wird sofort gelöscht. Unbeantwortete Anfragen werden spätestens nach 90 Tagen automatisch gelöscht. Zum Schutz der Formulare vor Missbrauch wird höchstens 24 Stunden lang eine gekürzte, nicht umkehrbar verschlüsselte (gehashte) Form Ihrer IP-Adresse gespeichert.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage eine Reservierung oder einen Vertrag betrifft, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Die E-Mails mit Ihrer Anfrage bewahren wir in unserem Postfach nur so lange auf, wie sie für diesen Zweck erforderlich sind, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.",
+          ],
+        },
+      },
       sections: [
         {
           heading: "1. Verantwortlicher",

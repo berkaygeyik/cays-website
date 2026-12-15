@@ -2,11 +2,20 @@ import Container from '../components/Container'
 import NazarBoncuguIcon from '../components/NazarBoncuguIcon'
 import { useTranslation } from '../i18n/useTranslation'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { SELF_HOSTED } from '../utils/formApi'
 
 function PrivacyPage() {
   const { t } = useTranslation()
 
   usePageMeta(`${t.privacyPage.title} | Cays`, t.privacyPage.metaDescription)
+
+  // The hosting and form sections depend on where the site runs (see formApi.ts).
+  const sections = t.privacyPage.sections.map((section, index) => {
+    if (!SELF_HOSTED) return section
+    if (index === 1) return t.privacyPage.selfHosted.hosting
+    if (index === 2) return t.privacyPage.selfHosted.forms
+    return section
+  })
 
   return (
     <div className="bg-[#f7f3ee] text-[var(--color-text)]">
@@ -28,7 +37,7 @@ function PrivacyPage() {
             <p className="mt-3 text-sm text-black/50">{t.privacyPage.updated}</p>
 
             <div className="mt-10 space-y-8 text-[15px] leading-7 text-black/72">
-              {t.privacyPage.sections.map((section) => (
+              {sections.map((section) => (
                 <div key={section.heading}>
                   <h2 className="text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-[var(--color-brand-dark)]/70">
                     {section.heading}

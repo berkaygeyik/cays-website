@@ -28,3 +28,8 @@ dist-ssr
 CLAUDE.md
 .vercel
 .env*
+
+# Reservation backend secrets (see server/README.md)
+server/api/config.php
+cays-config.php
+cays-data/

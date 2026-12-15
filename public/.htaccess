@@ -4,10 +4,11 @@
 
 # Single-page app: send every non-file route (/menu, /contact, ...) to index.html
 # so React Router can render it. Missing files under /assets and /images are
-# left alone so they return a real 404 instead of the HTML page.
+# left alone so they return a real 404 instead of the HTML page. /api/ holds the
+# PHP endpoints (see server/README.md) and is never rewritten either.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(assets|images)/ - [L]
+  RewriteRule ^(assets|images|api)/ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ /index.html [L]

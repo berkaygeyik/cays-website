@@ -7,7 +7,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { buildEventReservationMessage } from '../utils/formMessages'
 import { todayISO } from '../utils/openingHours'
 import { isHoneypotFilled } from '../utils/honeypot'
-import { submitToWeb3Forms } from '../utils/web3forms'
+import { submitForm } from '../utils/formApi'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -41,7 +41,10 @@ function EventReservationPage() {
 
     setStatus('sending')
 
-    const success = await submitToWeb3Forms({
+    const success = await submitForm({
+      kind: 'event',
+      data,
+      language,
       subject,
       fields,
       replyTo: typeof replyTo === 'string' ? replyTo : undefined,

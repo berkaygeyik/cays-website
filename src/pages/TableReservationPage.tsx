@@ -7,7 +7,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { buildTableReservationMessage } from '../utils/formMessages'
 import { OPENING_TIME, getClosingTime, todayISO } from '../utils/openingHours'
 import { isHoneypotFilled } from '../utils/honeypot'
-import { submitToWeb3Forms } from '../utils/web3forms'
+import { submitForm } from '../utils/formApi'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -49,7 +49,10 @@ function TableReservationPage() {
 
     setStatus('sending')
 
-    const success = await submitToWeb3Forms({
+    const success = await submitForm({
+      kind: 'table',
+      data,
+      language,
       subject,
       fields,
       replyTo: typeof replyTo === 'string' ? replyTo : undefined,

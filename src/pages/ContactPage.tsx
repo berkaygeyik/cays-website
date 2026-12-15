@@ -9,7 +9,7 @@ import { useTranslation } from '../i18n/useTranslation'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { buildContactMessage } from '../utils/formMessages'
 import { isHoneypotFilled } from '../utils/honeypot'
-import { submitToWeb3Forms } from '../utils/web3forms'
+import { submitForm } from '../utils/formApi'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -38,7 +38,10 @@ function ContactPage() {
 
     setStatus('sending')
 
-    const success = await submitToWeb3Forms({
+    const success = await submitForm({
+      kind: 'contact',
+      data,
+      language,
       subject,
       fields,
       replyTo: typeof replyTo === 'string' ? replyTo : undefined,
