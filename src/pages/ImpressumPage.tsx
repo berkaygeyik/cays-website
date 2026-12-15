@@ -45,7 +45,7 @@ function ImpressumPage() {
                   <br />
                   {t.footer.address.street}
                   <br />
-                  {t.footer.address.city}, {t.footer.address.district}
+                  {t.footer.address.city}
                 </p>
               </div>
 

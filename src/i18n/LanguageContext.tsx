@@ -13,7 +13,7 @@ function getInitialLanguage(): Language {
     return savedLanguage
   }
 
-  return 'en'
+  return 'de'
 }
 
 export function LanguageProvider({ children }: LanguageProviderProps) {

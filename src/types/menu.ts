@@ -14,5 +14,9 @@ export interface MenuSection {
   description: LocalizedText
   image: string
   images?: string[]
+  note?: {
+    title: LocalizedText
+    text: LocalizedText
+  }
   items: MenuItem[]
 }

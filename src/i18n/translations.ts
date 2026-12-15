@@ -218,13 +218,14 @@ export const translations = {
         hours: {
           title: 'Opening Hours',
           regularLabel: 'Regular',
-          regularHours: 'Mon–Sun: 09:00–19:00',
+          regularHours: 'Mon–Sun: 09:00–18:00',
           summerLabel: 'Summer Season',
           summerHours: 'Apr–Sep: 09:00–21:00',
         },
         contact: {
           title: 'Contact Details',
           phoneLabel: 'Telephone',
+          emailLabel: 'Email',
           instagramLabel: 'Instagram',
         },
         loyalty: {
@@ -453,7 +454,7 @@ export const translations = {
         title: 'Opening Hours',
         days: 'Mon–Sun',
         winter: 'Winter (Oct–Mar)',
-        winterHours: '09:00–19:00',
+        winterHours: '09:00–18:00',
         summer: 'Summer (Apr–Sep)',
         summerHours: '09:00–21:00',
       },
@@ -461,9 +462,9 @@ export const translations = {
       location: {
         title: 'Location',
         street: 'Schopfheimer Str. 1',
-        city: '79541 Lörrach',
-        districtLabel: 'District',
-        district: 'Brombach',
+        city: '79541 Lörrach-Brombach',
+        countryLabel: 'Country',
+        country: 'Germany',
       },
 
       reservations: {
@@ -478,6 +479,8 @@ export const translations = {
         title: 'Contact',
         phoneLabel: 'Phone',
         phone: '+49 7621 7707722',
+        emailLabel: 'Email',
+        email: 'caysbrombach@hotmail.com',
         instagramLabel: 'Instagram',
         instagram: '@c_a_y_s_',
       },
@@ -518,13 +521,12 @@ export const translations = {
       addressTitle: 'Address',
       address: {
         street: 'Schopfheimer Str. 1',
-        city: '79541 Lörrach',
-        district: 'Brombach',
+        city: '79541 Lörrach-Brombach',
       },
       hoursTitle: 'Hours',
       hours: {
         days: 'Mon–Sun',
-        winter: 'Oct–Mar: 09:00–19:00',
+        winter: 'Oct–Mar: 09:00–18:00',
         summer: 'Apr–Sep: 09:00–21:00',
       },
       contactTitle: 'Contact',
@@ -827,13 +829,14 @@ export const translations = {
         hours: {
           title: 'Öffnungszeiten',
           regularLabel: 'Regulär',
-          regularHours: 'Mo–So: 09:00–19:00',
+          regularHours: 'Mo–So: 09:00–18:00',
           summerLabel: 'Sommersaison',
           summerHours: 'Apr–Sep: 09:00–21:00',
         },
         contact: {
           title: 'Kontaktdaten',
           phoneLabel: 'Telefon',
+          emailLabel: 'E-Mail',
           instagramLabel: 'Instagram',
         },
         loyalty: {
@@ -1062,7 +1065,7 @@ export const translations = {
         title: 'Öffnungszeiten',
         days: 'Mo–So',
         winter: 'Winter (Okt–Mär)',
-        winterHours: '09:00–19:00',
+        winterHours: '09:00–18:00',
         summer: 'Sommer (Apr–Sep)',
         summerHours: '09:00–21:00',
       },
@@ -1070,9 +1073,9 @@ export const translations = {
       location: {
         title: 'Standort',
         street: 'Schopfheimer Str. 1',
-        city: '79541 Lörrach',
-        districtLabel: 'Stadtteil',
-        district: 'Brombach',
+        city: '79541 Lörrach-Brombach',
+        countryLabel: 'Land',
+        country: 'Deutschland',
       },
 
       reservations: {
@@ -1087,6 +1090,8 @@ export const translations = {
         title: 'Kontakt',
         phoneLabel: 'Telefon',
         phone: '+49 7621 7707722',
+        emailLabel: 'E-Mail',
+        email: 'caysbrombach@hotmail.com',
         instagramLabel: 'Instagram',
         instagram: '@c_a_y_s_',
       },
@@ -1127,13 +1132,12 @@ export const translations = {
       addressTitle: 'Adresse',
       address: {
         street: 'Schopfheimer Str. 1',
-        city: '79541 Lörrach',
-        district: 'Brombach',
+        city: '79541 Lörrach-Brombach',
       },
       hoursTitle: 'Öffnungszeiten',
       hours: {
         days: 'Mo–So',
-        winter: 'Okt–Mär: 09:00–19:00',
+        winter: 'Okt–Mär: 09:00–18:00',
         summer: 'Apr–Sep: 09:00–21:00',
       },
       contactTitle: 'Kontakt',

@@ -98,6 +98,7 @@ function MenuCategoryPage() {
           </div>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start xl:grid-cols-[minmax(0,1fr)_460px] xl:gap-14">
+            <div>
             <div className="border-t border-[#e5ddd2]">
               {section.items.map((item, index) => (
                 <article
@@ -135,6 +136,18 @@ function MenuCategoryPage() {
                   </div>
                 </article>
               ))}
+            </div>
+
+            {section.note && (
+              <div className="mt-8 rounded-[1.6rem] border border-[#e0d5c6] bg-white/72 px-6 py-5 shadow-[0_4px_14px_rgba(0,0,0,0.02)]">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--color-brand-dark)]/70">
+                  {section.note.title[language]}
+                </p>
+                <p className="mt-2 text-[14.5px] leading-7 text-black/62 md:text-[15px]">
+                  {section.note.text[language]}
+                </p>
+              </div>
+            )}
             </div>
 
             <aside className="lg:sticky lg:top-28 lg:self-start">

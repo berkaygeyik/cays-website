@@ -1,4 +1,4 @@
-// Opening hours: Mon-Sun 09:00-19:00 (Oct-Mar), 09:00-21:00 (Apr-Sep).
+// Opening hours: Mon-Sun 09:00-18:00 (Oct-Mar), 09:00-21:00 (Apr-Sep).
 // Used to limit the reservation date and time pickers.
 
 export const OPENING_TIME = '09:00'
@@ -14,5 +14,5 @@ export function todayISO(): string {
 /** Closing time for a YYYY-MM-DD date (falls back to the winter closing time). */
 export function getClosingTime(date: string): string {
   const month = Number(date.split('-')[1])
-  return month >= 4 && month <= 9 ? '21:00' : '19:00'
+  return month >= 4 && month <= 9 ? '21:00' : '18:00'
 }

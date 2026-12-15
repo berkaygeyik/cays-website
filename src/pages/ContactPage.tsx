@@ -116,95 +116,105 @@ function ContactPage() {
     },
   ] as const
 
+  const infoLabelClassName =
+    'text-[0.64rem] font-bold uppercase tracking-wider text-black/40 sm:text-[0.68rem]'
+  const infoValueClassName =
+    'mt-1.5 text-[0.98rem] font-semibold text-[var(--color-text)] sm:text-[1.02rem]'
+  const infoLinkClassName =
+    'mt-1.5 block text-[0.98rem] font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-brand-dark)] sm:text-[1.02rem]'
+
+  // Each card has a top part and a bottom part; the cards share their rows
+  // (subgrid), so the divider sits at the same height in every card.
   const infoCards = [
     {
       title: t.contactPage.info.address.title,
       icon: <FiMapPin />,
-      content: (
-        <div className="space-y-4">
-          <div className="min-h-[6.5rem]">
-            <p className="text-[0.64rem] font-bold uppercase tracking-wider text-black/40 sm:text-[0.68rem]">
-              {t.contactPage.info.address.locationLabel}
-            </p>
+      top: (
+        <>
+          <p className={infoLabelClassName}>
+            {t.contactPage.info.address.locationLabel}
+          </p>
 
-            <p className="mt-1.5 text-[0.98rem] font-semibold text-[var(--color-text)] sm:text-[1.02rem]">
-              Schopfheimer Str. 1
-            </p>
+          <p className={infoValueClassName}>Schopfheimer Str. 1</p>
 
-            <p className="mt-1 text-[0.9rem] leading-6 text-black/62 sm:text-[0.94rem]">
-              79541 Lörrach, Brombach · {t.contactPage.info.address.country}
-            </p>
-          </div>
-
-          <div className="h-px w-full bg-[#efe6db]" />
-
-          <div>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Schopfheimer+Str.+1+79541+L%C3%B6rrach"
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-widest text-[var(--color-brand-dark)] sm:text-[0.78rem]"
-            >
-              <span>{t.contactPage.info.address.directions}</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </a>
-          </div>
-        </div>
+          <p className="mt-1 text-[0.9rem] leading-6 text-black/62 sm:text-[0.94rem]">
+            79541 Lörrach-Brombach · {t.contactPage.info.address.country}
+          </p>
+        </>
+      ),
+      bottom: (
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Schopfheimer+Str.+1+79541+L%C3%B6rrach"
+          target="_blank"
+          rel="noreferrer"
+          className="group inline-flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-widest text-[var(--color-brand-dark)] sm:text-[0.78rem]"
+        >
+          <span>{t.contactPage.info.address.directions}</span>
+          <span className="transition-transform duration-300 group-hover:translate-x-1">
+            →
+          </span>
+        </a>
       ),
     },
     {
       title: t.contactPage.info.hours.title,
       icon: <FiClock />,
-      content: (
-        <div className="space-y-4">
-          <div className="min-h-[6.5rem]">
-            <p className="text-[0.64rem] font-bold uppercase tracking-wider text-black/40 sm:text-[0.68rem]">
-              {t.contactPage.info.hours.regularLabel}
-            </p>
+      top: (
+        <>
+          <p className={infoLabelClassName}>
+            {t.contactPage.info.hours.regularLabel}
+          </p>
 
-            <p className="mt-1.5 text-[0.98rem] font-semibold text-[var(--color-text)] sm:text-[1.02rem]">
-              {t.contactPage.info.hours.regularHours}
-            </p>
-          </div>
+          <p className={infoValueClassName}>
+            {t.contactPage.info.hours.regularHours}
+          </p>
+        </>
+      ),
+      bottom: (
+        <>
+          <p className={infoLabelClassName}>
+            {t.contactPage.info.hours.summerLabel}
+          </p>
 
-          <div className="h-px w-full bg-[#efe6db]" />
-
-          <div>
-            <p className="text-[0.64rem] font-bold uppercase tracking-wider text-black/40 sm:text-[0.68rem]">
-              {t.contactPage.info.hours.summerLabel}
-            </p>
-
-            <p className="mt-1.5 text-[0.98rem] font-semibold text-[var(--color-text)] sm:text-[1.02rem]">
-              {t.contactPage.info.hours.summerHours}
-            </p>
-          </div>
-        </div>
+          <p className={infoValueClassName}>
+            {t.contactPage.info.hours.summerHours}
+          </p>
+        </>
       ),
     },
     {
       title: t.contactPage.info.contact.title,
       icon: <FiPhone />,
-      content: (
-        <div className="space-y-4">
-          <div className="min-h-[6.5rem]">
-            <p className="text-[0.64rem] font-bold uppercase tracking-wider text-black/40 sm:text-[0.68rem]">
-              {t.contactPage.info.contact.phoneLabel}
+      top: (
+        <>
+          <p className={infoLabelClassName}>
+            {t.contactPage.info.contact.phoneLabel}
+          </p>
+
+          <a href="tel:+4976217707722" className={infoLinkClassName}>
+            +49 7621 7707722
+          </a>
+        </>
+      ),
+      bottom: (
+        <>
+          <div>
+            <p className={infoLabelClassName}>
+              {t.contactPage.info.contact.emailLabel}
             </p>
 
             <a
-              href="tel:+4976217707722"
-              className="mt-1.5 block text-[0.98rem] font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-brand-dark)] sm:text-[1.02rem]"
+              href="mailto:caysbrombach@hotmail.com"
+              className={infoLinkClassName}
             >
-              +49 7621 7707722
+              caysbrombach@
+              <wbr />
+              hotmail.com
             </a>
           </div>
 
-          <div className="h-px w-full bg-[#efe6db]" />
-
-          <div>
-            <p className="text-[0.64rem] font-bold uppercase tracking-wider text-black/40 sm:text-[0.68rem]">
+          <div className="mt-4">
+            <p className={infoLabelClassName}>
               {t.contactPage.info.contact.instagramLabel}
             </p>
 
@@ -212,12 +222,12 @@ function ContactPage() {
               href="https://instagram.com/c_a_y_s_"
               target="_blank"
               rel="noreferrer"
-              className="mt-1.5 block text-[0.98rem] font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-brand-dark)] sm:text-[1.02rem]"
+              className={infoLinkClassName}
             >
               @c_a_y_s_
             </a>
           </div>
-        </div>
+        </>
       ),
     },
   ]
@@ -377,25 +387,27 @@ function ContactPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-4 sm:mt-12 md:grid-cols-3 md:gap-5">
+          <div className="mt-10 grid grid-cols-1 gap-x-4 sm:mt-12 md:grid-cols-3 md:gap-x-5">
             {infoCards.map((card) => (
               <article
                 key={card.title}
-                className="flex h-full flex-col rounded-[24px] border border-[#e8ddd0] bg-white/76 p-5 shadow-[0_10px_28px_rgba(0,0,0,0.022)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.04)] sm:rounded-[30px] sm:p-7 lg:p-8"
+                className="mb-4 row-span-4 grid grid-rows-subgrid rounded-[24px] last:mb-0 md:mb-0 border border-[#e8ddd0] bg-white/76 p-5 shadow-[0_10px_28px_rgba(0,0,0,0.022)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.04)] sm:rounded-[30px] sm:p-7 md:p-5 lg:p-8"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#f6f1ea] text-[1.1rem] text-[var(--color-brand-dark)]/72 sm:h-12 sm:w-12 sm:rounded-[16px] sm:text-[1.2rem]">
                     {card.icon}
                   </span>
 
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-brand-dark)]/52 sm:text-[0.74rem] sm:tracking-[0.18em]">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-brand-dark)]/52 sm:text-[0.74rem] sm:tracking-[0.18em] md:tracking-[0.08em] lg:tracking-[0.18em]">
                     {card.title}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-grow flex-col sm:mt-7">
-                  {card.content}
-                </div>
+                <div className="mt-6 pb-4 sm:mt-7">{card.top}</div>
+
+                <div className="h-px w-full bg-[#efe6db]" />
+
+                <div className="pt-4">{card.bottom}</div>
               </article>
             ))}
           </div>

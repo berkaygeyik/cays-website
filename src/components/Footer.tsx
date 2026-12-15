@@ -39,8 +39,6 @@ function Footer() {
               {t.footer.address.street}
               <br />
               {t.footer.address.city}
-              <br />
-              {t.footer.address.district}
             </p>
           </div>
 

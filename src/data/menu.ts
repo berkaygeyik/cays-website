@@ -118,7 +118,7 @@ export const menuData: MenuSection[] = [
           en: 'Bread Roll',
           de: 'Brötchen',
         },
-        price: 1.5,
+        price: 1,
         description: {
           en: 'Extra bread roll.',
           de: 'Extra Brötchen.',
@@ -129,7 +129,7 @@ export const menuData: MenuSection[] = [
           en: 'Butter, Cream Cheese, Nutella or Jam',
           de: 'Butter, Frischkäse, Nutella oder Marmelade',
         },
-        price: 1.5,
+        price: 1,
         description: {
           en: 'Small breakfast extra of your choice.',
           de: 'Kleines Frühstücksextra nach Wahl.',
@@ -140,7 +140,7 @@ export const menuData: MenuSection[] = [
           en: 'Turkish Lyoner, Ham, Salami or Pastırma',
           de: 'Türkische Lyoner, Schinken, Salami oder Pastırma',
         },
-        price: 2.5,
+        price: 2,
         description: {
           en: 'Savory breakfast extra of your choice.',
           de: 'Herzhaftes Frühstücksextra nach Wahl.',
@@ -151,7 +151,7 @@ export const menuData: MenuSection[] = [
           en: 'Olives',
           de: 'Oliven',
         },
-        price: 2.5,
+        price: 2,
         description: {
           en: 'Extra portion of olives.',
           de: 'Extra Portion Oliven.',
@@ -162,7 +162,7 @@ export const menuData: MenuSection[] = [
           en: 'Homemade Tomato Paste',
           de: 'Hausgemachte Tomatenpaste',
         },
-        price: 2.5,
+        price: 3,
         description: {
           en: 'Homemade tomato paste as an extra side.',
           de: 'Hausgemachte Tomatenpaste als Extra.',
@@ -626,8 +626,18 @@ export const menuData: MenuSection[] = [
     },
     slug: 'cakes',
     description: {
-      en: 'Homemade cakes change regularly and are available at the cake counter.',
-      de: 'Hausgemachte Kuchensorten wechseln regelmäßig und sind an der Kuchentheke erhältlich.',
+      en: 'Homemade cakes from our cake counter. The selection changes regularly.',
+      de: 'Hausgemachte Kuchen von unserer Kuchentheke. Das Angebot wechselt regelmäßig.',
+    },
+    note: {
+      title: {
+        en: 'Cake of the day & surprises',
+        de: 'Kuchen des Tages & Überraschungen',
+      },
+      text: {
+        en: 'Besides the cakes listed here, we often have a cake of the day or cake of the week, and sometimes a little surprise. Just ask at the counter.',
+        de: 'Neben den hier aufgeführten Kuchen gibt es oft einen Kuchen des Tages oder der Woche und manchmal eine kleine Überraschung. Fragen Sie einfach an der Theke.',
+      },
     },
     image: cakeImage,
     images: [cakeImage, cakeImage2, cakeImage3],
